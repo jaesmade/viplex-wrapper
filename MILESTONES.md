@@ -4,6 +4,11 @@ Record completed milestones for the NovaStar T10 USB editor here, newest first. 
 
 ## Completed milestones
 
+### 2026-12-21 — Conventional commit rules
+
+- Replaced the fixed `feat` prefix with ten commit types and documented scopes, breaking changes, message style, and shared history protection.
+- Reviewed the repository instructions and checked the documentation diff for whitespace errors. Application checks were unnecessary for this documentation-only change.
+
 ### 2026-12-21 — Clean edited USB packages
 
 - Edited playlists now discard unused ViPlex media, thumbnails and inactive program files in staging, then reopen the result for validation. Unchanged and mode-only exports retain the complete tree.
