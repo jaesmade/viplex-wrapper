@@ -83,9 +83,49 @@ public static class PackageBuilder
                 package.Program["isImport"] = import;
                 package.Program["isOverride"] = import;
                 PackageJson.WriteCommand(Path.Combine(temporary, NovaPackage.CommandFileName), package.Command);
-                _ = NovaPackage.Open(temporary);
+                var updated = NovaPackage.Open(temporary);
+                if (playlistChanged)
+                {
+                    RemoveUnusedFiles(updated);
+                    _ = NovaPackage.Open(temporary);
+                }
             }
         });
+    }
+
+    private static void RemoveUnusedFiles(NovaPackage package)
+    {
+        // Only the private staging copy is writable. Keep unknown files even in obsolete programs.
+        foreach (string path in Directory.EnumerateFiles(Path.Combine(package.NovaPath, "media")))
+        {
+            string extension = Path.GetExtension(path);
+            if (!package.Manifest.Resources.ContainsKey(Path.GetFileName(path)) &&
+                (PackageManifest.ValidExtension(MediaKind.Image, extension) ||
+                 PackageManifest.ValidExtension(MediaKind.Video, extension)) && HasAssetName(path))
+                File.Delete(path);
+        }
+
+        foreach (string folder in Directory.EnumerateDirectories(Path.Combine(package.NovaPath, "program")))
+        {
+            bool active = Path.GetFileName(folder) == Path.GetFileName(package.ProgramFolder);
+            if (!active && !File.Exists(Path.Combine(folder, PackageManifest.FileName)))
+                continue;
+
+            foreach (string path in Directory.EnumerateFiles(folder))
+            {
+                string name = Path.GetFileName(path);
+                bool unusedThumbnail = name.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase) &&
+                    HasAssetName(path) && (!active || !package.Manifest.Thumbnails.ContainsKey(name));
+                if (unusedThumbnail || (!active && name is PackageManifest.FileName or PackageManifest.PlaylistName
+                    or PackageManifest.RelationName or PackageManifest.SolutionName or PackageManifest.ScheduleName))
+                    File.Delete(path);
+            }
+            if (!active && !Directory.EnumerateFileSystemEntries(folder).Any())
+                Directory.Delete(folder);
+        }
+
+        static bool HasAssetName(string path) =>
+            Path.GetFileNameWithoutExtension(path) is { Length: 32 } stem && stem.All(Uri.IsHexDigit);
     }
 
     private static bool ReplacePages(NovaPackage package, IReadOnlyDictionary<int, MediaReplacement> replacements)

@@ -4,6 +4,11 @@ Record completed milestones for the NovaStar T10 USB editor here, newest first. 
 
 ## Completed milestones
 
+### 2026-12-21 — Clean edited USB packages
+
+- Edited playlists now discard unused ViPlex media, thumbnails and inactive program files in staging, then reopen the result for validation. Unchanged and mode-only exports retain the complete tree.
+- All 25 reference checks passed, including removal of stale videos and preservation of shared thumbnails. The Debug solution build passed with zero warnings and errors. Physical T10 playback remains untested.
+
 ### 2026-11-24 — Editable pages and playback
 
 - Added page names, image hold times, and a set-wide hold time action. Added preset renaming and controls to add, duplicate, move, and remove pages within a set.

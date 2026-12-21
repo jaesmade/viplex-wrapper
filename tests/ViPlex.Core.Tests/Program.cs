@@ -269,6 +269,19 @@ try
         Require(NovaPackage.Open(exported).Mode == PlaybackMode.PlugAndPlay, "Could not reopen switched package");
     });
 
+    Check("Editing removes stale programs and assets only from the prepared package", () =>
+    {
+        var source = Open("multivid");
+        var original = Snapshot(source.NovaPath).ToArray();
+        var staged = Path.Combine(scratch, "cleanup", "nova");
+        PackageBuilder.BuildEdited(source, staged, source.Mode, [new PackagePageEdit(0)]);
+        var page = NovaPackage.Open(staged).Pages.Single();
+        Require(Directory.GetFiles(Path.Combine(staged, "media")).Single() == page.MediaPath, "Unused media remains");
+        var program = Directory.GetDirectories(Path.Combine(staged, "program")).Single();
+        Require(Directory.GetFiles(program, "*.jpg").Single() == page.ThumbnailPath, "Unused thumbnails remain");
+        Require(original.SequenceEqual(Snapshot(source.NovaPath)), "Cleanup changed the source");
+    });
+
     Check("Image replacement preserves a thumbnail shared with the first page", () =>
     {
         var source = Open("multipic");
@@ -307,6 +320,7 @@ try
         var imageOutput = Stage("single-image", image, PlaybackMode.PlugAndPlay, new Dictionary<int, MediaReplacement> { [0] = new(anotherImage) });
         var videoOutput = Stage("single-video", video, PlaybackMode.PlugAndPlay, new Dictionary<int, MediaReplacement> { [0] = new(anotherVideo) });
         var editedImage = NovaPackage.Open(imageOutput);
+        Require(!Directory.EnumerateFiles(Path.Combine(imageOutput, "media"), "*.mp4").Any(), "Image export retained unused videos");
         var editedVideo = NovaPackage.Open(videoOutput);
         Require(editedImage.Pages.Single().DurationMilliseconds == 10_000, "Image hold time changed");
         Require(editedVideo.Pages.Single().DurationMilliseconds == 180_000, "Video duration did not follow the replacement");
