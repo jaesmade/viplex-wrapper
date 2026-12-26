@@ -4,6 +4,11 @@ Record completed milestones for the NovaStar T10 USB editor here, newest first. 
 
 ## Completed milestones
 
+### 2026-12-26 — ViPlex editor guide
+
+- Added a [README](README.md) covering setup, a poster-to-USB walkthrough, playlist editing, playback modes, cleanup, backup recovery, troubleshooting and package internals.
+- Checked all 16 local README links and anchors and confirmed the Debug executable path. The solution built without warnings or errors and all 25 reference checks passed. Physical T10 playback remains unverified.
+
 ### 2026-12-21 — Conventional commit rules
 
 - Replaced the fixed `feat` prefix with ten commit types and documented scopes, breaking changes, message style, and shared history protection.
