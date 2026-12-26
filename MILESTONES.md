@@ -4,6 +4,11 @@ Record completed milestones for the NovaStar T10 USB editor here, newest first. 
 
 ## Completed milestones
 
+### 2026-12-26 — viplex-replacement v1
+
+- Prepared a self-contained Windows x64 release as `viplex-replacement-v1.exe` and added download instructions. FFmpeg remains separate for trims and fades.
+- The single-file build launched with a responsive ViPlex USB Editor window. All 25 Release reference checks passed. Physical USB and T10 playback checks remain pending.
+
 ### 2026-12-26 — ViPlex editor guide
 
 - Added a [README](README.md) covering setup, a poster-to-USB walkthrough, playlist editing, playback modes, cleanup, backup recovery, troubleshooting and package internals.

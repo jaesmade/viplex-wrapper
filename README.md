@@ -8,6 +8,12 @@ This project targets one display configuration and the package layout observed i
 
 ## Setup
 
+### Run the Windows release
+
+Open [viplex-replacement v1](https://github.com/jaesmade/viplex-wrapper/releases/tag/v1), download **viplex-replacement-v1.exe** under **Assets**, and run it on 64-bit Windows (x64). The executable includes the .NET runtime. You only need [FFmpeg](#optional-ffmpeg-setup) for trims or fades. Continue with [First export](#first-export) to make a USB program.
+
+### Build from source
+
 Use Windows with the .NET 10 SDK. Open PowerShell in the repository root and run these commands to build and launch the editor.
 
 ```powershell
@@ -21,7 +27,7 @@ The desktop app uses Windows Presentation Foundation (WPF). After a Debug build,
 
 Trimming or adding fades requires a [Windows build of FFmpeg](https://ffmpeg.org/download.html) with `libx264`. The editor looks for `ffmpeg.exe` in this order.
 
-1. Beside `ViPlex.Windows.exe` in the app's output folder.
+1. Beside the editor executable, either `viplex-replacement-v1.exe` or `ViPlex.Windows.exe`.
 2. In `%LOCALAPPDATA%\ViPlex T10\Tools`.
 3. In a directory on `PATH`.
 
